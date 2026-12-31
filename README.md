@@ -36,7 +36,7 @@ When a question arrives, the API checks that the topic belongs to the user, embe
 ## Project structure
 
 ```
-.github/workflows/    CI and deployment workflows
+.github/workflows/    CI workflow
 backend/
   core/               Django settings, root URLs, WSGI and ASGI entry points
   accounts/           Registration, email verification, login and logout
@@ -173,13 +173,11 @@ python manage.py test
 
 The Flutter app has no tests of its own. Run `flutter analyze` in `frontend/` to check it for problems.
 
-## Continuous integration and deployment
+## Continuous integration
 
 `backend-ci.yml` runs on every push to a branch other than `main`. It installs the backend, runs the system checks, migrations and tests, and then, if everything passes, merges the branch into `main` automatically. Pushing a branch is therefore enough to merge it.
 
-`backend-cd.yml` runs on pushes to `main`. It connects to a server over SSH, updates the checkout in `/var/www/clarifai`, installs dependencies, runs migrations, collects static files and restarts Gunicorn. It needs the repository secrets `SSH_HOST`, `SSH_USER` and `SSH_KEY`, plus `SSH_PORT` if the server does not use port 22, and fails without them.
-
-The hosted API that the app uses by default runs on Render and is separate from that workflow. `backend/build.sh` installs dependencies, collects static files and applies migrations, and the application can be served from `backend/` with `gunicorn core.wsgi:application`.
+The hosted API that the app uses by default runs on Render. `backend/build.sh` installs dependencies, collects static files and applies migrations, and the application can be served from `backend/` with `gunicorn core.wsgi:application`.
 
 ## License
 
