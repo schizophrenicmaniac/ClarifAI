@@ -9,7 +9,6 @@ __pycache__/
 
 # Virtual environments
 .env
-.frontend/.env
 .venv
 env/
 venv/
@@ -75,7 +74,6 @@ frontend/*.freezed.dart
 frontend/.packages
 frontend/.pub-cache/
 frontend/.pub/
-frontend/pubspec.lock   # remove this line if you want to lock deps in version control
 
 # Android
 frontend/android/.gradle/
